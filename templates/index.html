@@ -6,78 +6,108 @@
     <title>台灣彩券最新開獎號碼</title>
     <style>
         body {
-            font-family: "Microsoft JhengHei", Arial, sans-serif;
-            background-color: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
             margin: 0;
+            padding: 48px 24px;
+            line-height: 1.6;
         }
-        .card {
-            background: white;
-            padding: 30px 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            max-width: 500px;
-            width: 100%;
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
         }
-        h1 { color: #2c3e50; margin-bottom: 10px; }
-        .meta { color: #7f8c8d; font-size: 0.9em; margin-bottom: 25px; }
-        .balls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 16px;
+            margin-bottom: 32px;
+        }
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.75rem;
+            color: #111827;
+        }
+        .meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        .section-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 14px;
+        }
+        .balls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
         .ball {
-            width: 45px;
-            height: 45px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            color: white;
-            background-color: #27ae60; /* 第一區綠球 */
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #ffffff;
+            background-color: #16a34a; /* 第一區綠球 */
+        }
+        .divider {
+            width: 1px;
+            height: 32px;
+            background-color: #d1d5db;
+            margin: 0 6px;
         }
         .ball.special {
-            background-color: #e74c3c; /* 第二區紅球 */
-            margin-left: 10px;
+            background-color: #dc2626; /* 第二區特別號紅球 */
         }
         .error {
-            color: #c0392b;
-            background-color: #fadbd8;
-            padding: 15px;
-            border-radius: 8px;
+            color: #991b1b;
+            background-color: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 14px 16px;
+            margin-bottom: 28px;
         }
         .btn {
             display: inline-block;
-            margin-top: 25px;
             padding: 10px 20px;
-            background-color: #3498db;
-            color: white;
+            background-color: #2563eb;
+            color: #ffffff;
             text-decoration: none;
             border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
         }
-        .btn:hover { background-color: #2980b9; }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>{{ lottery_name }}</h1>
-        <div class="meta">查詢時間：{{ fetch_time }}</div>
+    <div class="container">
+        <header>
+            <h1>{{ lottery_name }}</h1>
+            <div class="meta">查詢時間：{{ fetch_time }}</div>
+        </header>
 
         {% if error %}
             <div class="error">{{ error }}</div>
         {% else %}
-            <p><strong>第一區號碼</strong> ｜ <strong>第二區特別號（紅球）</strong></p>
+            <div class="section-label">第一區號碼（綠球）與第二區特別號（紅球）</div>
             <div class="balls">
                 {% for num in first_area %}
                     <div class="ball">{{ num }}</div>
                 {% endfor %}
+                <div class="divider"></div>
                 <div class="ball special">{{ second_area }}</div>
             </div>
         {% endif %}
 
-        <a href="/" class="btn">重新整理</a>
+        <a href="/" class="btn">重新整理號碼</a>
     </div>
 </body>
 </html>
