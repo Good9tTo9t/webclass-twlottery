@@ -54,7 +54,7 @@
             font-weight: 700;
             font-size: 1.15rem;
             color: #ffffff;
-            background-color: #16a34a; /* 第一區綠球 */
+            background-color: #f97316; /* first section */
         }
         .divider {
             width: 1px;
@@ -63,7 +63,7 @@
             margin: 0 6px;
         }
         .ball.special {
-            background-color: #dc2626; /* 第二區特別號紅球 */
+            background-color: #dc2626; /* second section */
         }
         .error {
             color: #991b1b;
@@ -97,7 +97,7 @@
         {% if error %}
             <div class="error">{{ error }}</div>
         {% else %}
-            <div class="section-label">第一區號碼（綠球）與第二區特別號（紅球）</div>
+            <div class="section-label">第一區號碼與第二區特別號</div>
             <div class="balls">
                 {% for num in first_area %}
                     <div class="ball">{{ num }}</div>
