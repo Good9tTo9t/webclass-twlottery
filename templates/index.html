@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣彩券最新開獎號碼</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        .meta { color: #7f8c8d; font-size: 0.9em; margin-bottom: 25px; }
+        .balls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .ball {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: white;
+            background-color: #27ae60; /* 第一區綠球 */
+        }
+        .ball.special {
+            background-color: #e74c3c; /* 第二區紅球 */
+            margin-left: 10px;
+        }
+        .error {
+            color: #c0392b;
+            background-color: #fadbd8;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .btn:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ lottery_name }}</h1>
+        <div class="meta">查詢時間：{{ fetch_time }}</div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% else %}
+            <p><strong>第一區號碼</strong> ｜ <strong>第二區特別號（紅球）</strong></p>
+            <div class="balls">
+                {% for num in first_area %}
+                    <div class="ball">{{ num }}</div>
+                {% endfor %}
+                <div class="ball special">{{ second_area }}</div>
+            </div>
+        {% endif %}
+
+        <a href="/" class="btn">重新整理</a>
+    </div>
+</body>
+</html>
